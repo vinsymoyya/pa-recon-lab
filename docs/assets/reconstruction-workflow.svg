@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 348" role="img" aria-labelledby="title desc">
+  <title id="title">From detector traces to a reconstruction and a stress report</title>
+  <desc id="desc">Synthetic detector traces are normalized using training scales, then processed by a residual U-Net to produce initial pressure and predicted sigma. Held-out sources provide clean and corrupted comparisons. A separate path audits measured phantom data and runs diagnostic delay-and-sum.</desc>
+  <style>
+    :root {
+      --bg: #0f172a; --bg-grid: #1e293b; --mask: #0f172a;
+      --text: #f1f5f9; --text-muted: #b5c4d9; --arrow: #8295af;
+      --color-primary-fill: #102b40; --color-primary-stroke: #3fbbdf;
+      --color-secondary-fill: #102f32; --color-secondary-stroke: #45c9a0;
+      --color-tertiary-fill: #252847; --color-tertiary-stroke: #ae9bfb;
+      --color-accent-fill: #322b27; --color-accent-stroke: #f2c272;
+      --color-neutral-fill: #1b2941; --color-neutral-stroke: #7387a2;
+    }
+    text { font-family: 'Cascadia Code', 'DejaVu Sans Mono', Consolas, monospace; }
+    .heading { font-size: 27px; font-weight: 700; fill: var(--text); }
+    .label { font-size: 15px; font-weight: 700; letter-spacing: 1px; fill: var(--text-muted); }
+    .name { font-size: 18px; font-weight: 700; fill: var(--text); }
+    .detail { font-size: 15px; fill: var(--text-muted); }
+    .link { fill: none; stroke: var(--arrow); stroke-width: 2; marker-end: url(#arrow); }
+    .trace { fill: none; stroke: var(--color-primary-stroke); stroke-width: 2; }
+    .node { stroke-width: 1.5; }
+  </style>
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 H 0 V 32" fill="none" stroke="var(--bg-grid)" stroke-width="0.6"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 8" markerWidth="8" markerHeight="7" refX="9" refY="4" orient="auto">
+      <path d="M 0 0 L 10 4 L 0 8 Z" fill="var(--arrow)"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="348" rx="16" fill="var(--bg)"/>
+  <rect width="1120" height="348" rx="16" fill="url(#grid)"/>
+  <path class="link" d="M 263 152 H 303"/>
+  <path class="link" d="M 540 152 H 580"/>
+  <path class="link" d="M 817 152 H 857"/>
+  <path class="link" d="M 352 282 H 395"/>
+  <path class="link" d="M 724 282 H 767"/>
+  <g class="node">
+    <rect x="30" y="110" width="233" height="85" rx="11" fill="var(--color-primary-fill)" stroke="var(--color-primary-stroke)"/>
+    <rect x="307" y="110" width="233" height="85" rx="11" fill="var(--color-secondary-fill)" stroke="var(--color-secondary-stroke)"/>
+    <rect x="584" y="110" width="233" height="85" rx="11" fill="var(--color-tertiary-fill)" stroke="var(--color-tertiary-stroke)"/>
+    <rect x="861" y="110" width="229" height="85" rx="11" fill="var(--color-accent-fill)" stroke="var(--color-accent-stroke)"/>
+    <g fill="var(--color-neutral-fill)" stroke="var(--color-neutral-stroke)">
+      <rect x="30" y="246" width="322" height="72" rx="11"/>
+      <rect x="399" y="246" width="325" height="72" rx="11"/>
+      <rect x="771" y="246" width="319" height="72" rx="11"/>
+    </g>
+  </g>
+  <text class="heading" x="30" y="49">From detector traces to a stress report</text>
+  <text class="label" x="30" y="91">SYNTHETIC RECONSTRUCTION</text>
+  <text class="name" x="46" y="145">Signed sinograms</text>
+  <text class="detail" x="46" y="174">Detector × time</text>
+  <path class="trace" d="M 188 171 h 8 l 5 -8 6 18 6 -25 6 23 5 -8 h 17"/>
+  <text class="name" x="323" y="145">Residual U-Net</text>
+  <text class="detail" x="323" y="174">Training-set scales</text>
+  <text class="name" x="600" y="145">Estimated pressure</text>
+  <text class="detail" x="600" y="174">Plus predicted σ</text>
+  <text class="name" x="877" y="145">Stress comparison</text>
+  <text class="detail" x="877" y="174">Held-out IP reference</text>
+  <text class="label" x="30" y="229">MEASURED PHANTOM DIAGNOSTICS</text>
+  <text class="name" x="46" y="275">Recorded waveforms</text>
+  <text class="detail" x="46" y="300">InVision and TROPUS</text>
+  <text class="name" x="415" y="275">Acquisition audit</text>
+  <text class="detail" x="415" y="300">Geometry and calibration gaps</text>
+  <text class="name" x="787" y="275">Diagnostic beamforming</text>
+  <text class="detail" x="787" y="300">Delay-and-sum sensitivity</text>
+</svg>
