@@ -9,11 +9,18 @@
 
 [Quickstart](#quickstart) Â· [GPU notebook](https://www.kaggle.com/code/vinsymoyya/pa-recon-robust-synthetic-pilot) Â· [Results](#measured-results) Â· [Research roadmap](ROADMAP.md) Â· [Contribute](CONTRIBUTING.md)
 
-![From signed detector signals to reconstruction and an uncertainty map, evaluated against held-out synthetic initial pressure](docs/assets/pipeline.svg)
+## How it works
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/reconstruction-workflow.svg">
+  <img alt="Synthetic detector traces pass through a residual U-Net to estimate initial pressure and uncertainty, then are compared against a held-out reference. A separate path audits measured waveforms and tests diagnostic beamforming sensitivity." src="docs/assets/reconstruction-workflow.light.svg">
+</picture>
+
+[Light PNG](docs/assets/reconstruction-workflow.light@2x.png) · [Dark PNG](docs/assets/reconstruction-workflow@2x.png)
 
 PA Recon Lab provides a compact, inspectable PyTorch baseline for mapping detector/time sinograms to initial-pressure images. It keeps data provenance, training splits, checkpoints, corruption settings, and evaluation outputs together so other researchers can reproduce and challenge a result.
 
-The current release is an early research toolkit. Its completed GPU pilot improves error over zero output and shows a clean-versus-corrupted input trade-off between training arms. Real measurements, analytical reconstruction baselines, and uncertainty calibration remain open work. Diagnostic and universal virus/DNA detection claims are unsupported by this project.
+The GPU pilot improves error over zero output and shows how augmentation changes the trade-off between clean and corrupted inputs. The measured phantom study runs a separate diagnostic beamformer. Independent measured-data validation and uncertainty calibration remain open research work. Diagnostic and universal virus/DNA detection claims are unsupported by this project.
 
 ## What you can do today
 
@@ -79,7 +86,9 @@ Augmentation lowers severe pooled RMSE by **3.97%** and increases clean MAE by *
 
 These are inspected development results from one training seed and one simulation setup. They do not establish device or clinical generalization. [Raw metrics and hashes](results/kaggle-v1/README.md) · [Pilot report](paper/PILOT_REPORT.md) · [Model card](MODEL_CARD.md). The older local demo remains separately archived in `results/development/`.
 
-**Observed failure:** the public inference example (source 6062, first development test source) loses much of the fine/deep vessel pattern. Aggregate RMSE gains do not demonstrate anatomical recovery. [View reconstruction, reference and error](docs/assets/pilot_reconstruction.png).
+![Synthetic development source 6062 shown as a reference, model prediction, absolute error, and predicted uncertainty](docs/assets/pilot_reconstruction.png)
+
+The public inference example loses much of the fine and deep vessel pattern. Source 6062 is synthetic, and its uncertainty estimate is uncalibrated. [Inference notebook](https://www.kaggle.com/code/vinsymoyya/pa-recon-open-model-inference).
 
 ## Open data, models and checks
 
@@ -101,6 +110,24 @@ To reproduce the release staging, see [publication instructions](docs/PUBLICATIO
 ### Acquisition variation and failure investigation
 
 We have now analysed measured phantom records from **two physical systems**, InVision and TROPUS, and added timing, bandwidth, sparse-channel, clipping and reconstruction-calibration diagnostics. The existing model is incompatible with their curved geometry, sampling and signal calibration; no measured-data neural accuracy is claimed. The expanded synthetic study exposes a bandwidth-loss failure of the old augmentation and uncertainty failures under sparse sampling. [Results, figures and commands](docs/ACQUISITION_FAILURES.md).
+
+### How stress changes model error
+
+<picture>
+  <source media="(prefers-reduced-motion: no-preference)" srcset="docs/assets/synthetic-stress.gif">
+  <img alt="Both checkpoints have higher macro RMSE after detector loss, and the augmented checkpoint has higher error under added 20 MHz low-pass filtering." src="results/acquisition-20261105/synthetic_failures.png">
+</picture>
+
+Each frame compares the same two checkpoints across ten synthetic development sources. [All ten conditions and numerical results](docs/ACQUISITION_FAILURES.md#neural-failure-study-on-the-existing-synthetic-development-set).
+
+### How measured phantom maps change
+
+<picture>
+  <source media="(prefers-reduced-motion: no-preference)" srcset="docs/assets/measured-sensitivity.gif">
+  <img alt="InVision and TROPUS delay-and-sum maps show sensitivity to detector loss, timing shifts, or a change in assumed sound speed." src="results/acquisition-20261105/measured_sensitivity.png">
+</picture>
+
+Each device uses a fixed display scale across frames. The maps show sensitivity relative to nominal beamforming from one phantom record per device. Data from Gröhl et al., CC BY 4.0. [OpenQPAIData](https://doi.org/10.5281/zenodo.14044853) · [Static figures and methods](docs/ACQUISITION_FAILURES.md#sensitivity-on-measured-traces).
 
 Our target is reconstruction that remains useful as acquisition conditions change: explicitly model the measurement operator, preserve data consistency, quantify failure, and evaluate outside the training setup. The [roadmap](ROADMAP.md) sets evidence gates for physics-conditioned reconstruction, controlled simulation diversity, calibrated uncertainty, and independent measured-data evaluation. These are research hypotheses; novelty and gains must be established experimentally against prior methods.
 
